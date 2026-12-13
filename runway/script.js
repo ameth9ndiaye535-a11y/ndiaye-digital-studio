@@ -11,34 +11,34 @@ const fmt=n=>String(n).padStart(2,"0");
 function renderProducts(){const items=looks[active].products;productList.innerHTML=items.map((p,i)=>'<article class="product-row"><div class="product-thumb"><img src="'+p[2]+'" alt="" loading="lazy"></div><div class="product-meta"><div class="product-kicker">RUNWAY / COLLECTION</div><p class="product-name">'+p[0]+'</p><div class="product-price">'+p[1]+'</div></div><button class="product-add" data-product="'+i+'" aria-label="Ajouter '+p[0]+'">+</button></article>').join("");const total=items.reduce((sum,p)=>sum+Number(p[1].replace("$","")),0);bundlePrice.textContent="$"+(total*.9).toFixed(2)}
 function update(){
   const mobile=window.innerWidth<680;
-  const radius=Math.min(stage.clientWidth*(mobile?.40:.39),mobile?184:350);
-  const depth=mobile?128:220;
-  const lift=mobile?15:22;
+  const radius=Math.min(stage.clientWidth*(mobile?.405:.405),mobile?188:365);
+  const depth=mobile?142:238;
+  const lift=mobile?13:19;
   cards.forEach((card,i)=>{
-    const step=(i-active+cards.length)%cards.length;
-    const signedStep=step>3?step-cards.length:step;
-    const angle=signedStep*Math.PI/3;
+    const relative=(i-active+cards.length)%cards.length;
+    const angle=relative*(Math.PI*2/cards.length);
     const x=Math.sin(angle)*radius;
     const z=Math.cos(angle)*depth;
-    const distance=Math.abs(signedStep);
-    const scale=distance===0?1:distance===1?.79:distance===2?.61:.49;
-    const y=distance===0?0:distance===1?lift:distance===2?lift*1.65:lift*2;
-    const turn=-Math.sin(angle)*10;
-    const opacity=distance===0?1:distance===1?.82:distance===2?.48:.2;
-    card.style.transform='translate(-50%, 0) translate3d('+x.toFixed(1)+'px, '+y.toFixed(1)+'px, '+z.toFixed(1)+'px) rotateY('+turn.toFixed(1)+'deg) scale('+scale+')';
-    card.style.zIndex=String(Math.round(z+depth+20));
+    const side=Math.min(relative,cards.length-relative);
+    const scale=side===0?1:side===1?.82:side===2?.64:.52;
+    const y=side===0?0:side===1?lift:side===2?lift*1.7:lift*2.1;
+    const yaw=-Math.sin(angle)*13;
+    const opacity=side===0?1:side===1?.86:side===2?.53:.28;
+    card.style.transform='translate(-50%, 0) translate3d('+x.toFixed(1)+'px, '+y+'px, '+z.toFixed(1)+'px) rotateY('+yaw.toFixed(1)+'deg) scale('+scale+')';
+    card.style.zIndex=String(Math.round(z+depth+30));
     card.style.opacity=String(opacity);
-    card.style.filter=distance===0?'none':distance===1?'blur(.55px)':distance===2?'blur(2px) grayscale(.1)':'blur(3.5px) grayscale(.18)';
-    card.className='model-card '+(distance===0?'is-active':distance===1?'is-near':'is-far');
-    card.setAttribute('aria-pressed',distance===0?'true':'false');
+    card.style.filter=side===0?'none':side===1?'blur(.45px)':side===2?'blur(1.8px) grayscale(.08)':'blur(3px) grayscale(.14)';
+    card.className='model-card '+(side===0?'is-active':side===1?'is-near':'is-far');
+    card.setAttribute('aria-pressed',side===0?'true':'false');
+    card.style.pointerEvents=side<=2?'auto':'none';
   });
   dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));
-  fill.style.width=((active+1)/cards.length*100)+'%';
   count.textContent=fmt(active+1)+' — '+fmt(cards.length);
   panelIndex.textContent=fmt(active+1);
   title.textContent=fmt(active+1)+' / '+looks[active].name;
   renderProducts();
-}function stopTimer(){if(timer)clearInterval(timer);timer=null}function restartTimer(){stopTimer();if(!paused)timer=setInterval(()=>{active=(active+1)%cards.length;update()},5000)}function go(n){active=(n+cards.length)%cards.length;update();restartTimer()}function next(){go(active+1)}function prev(){go(active-1)}
+}
+function animateProgress(){fill.classList.remove('is-running');void fill.offsetWidth;if(!paused)fill.classList.add('is-running')}function stopTimer(){if(timer)clearInterval(timer);timer=null;fill.classList.remove('is-running')}function restartTimer(){stopTimer();if(!paused){animateProgress();timer=setInterval(()=>{active=(active+1)%cards.length;update();animateProgress()},5000)}}function go(n){active=(n+cards.length)%cards.length;update();restartTimer()}function next(){go(active+1)}function prev(){go(active-1)}
 document.getElementById("next").addEventListener("click",next);document.getElementById("prev").addEventListener("click",prev);cards.forEach((card,i)=>card.addEventListener("click",()=>go(i)));dots.forEach((dot,i)=>dot.addEventListener("click",()=>go(i)));
 pauseButton.addEventListener("click",()=>{paused=!paused;pauseButton.innerHTML=paused?'<span class="pause-icon">▶</span>':'<span class="pause-icon">Ⅱ</span>';pauseButton.setAttribute("aria-label",paused?"Reprendre le défilement":"Mettre en pause");restartTimer()});
 function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("visible");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("visible"),1900)}
