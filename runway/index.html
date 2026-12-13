@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff">
+<title>Try the Look — Runway</title><meta name="description" content="An editorial fashion runway carousel with shoppable looks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><a class="wordmark" href="#" aria-label="Runway home">R<span>/</span>W</a><nav class="main-nav" aria-label="Navigation principale"><a href="#">Home</a><a href="#">Collections</a><a href="#">New arrivals</a><a class="active" href="#">Runway</a></nav><button class="bag-button" id="bagButton" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="bagCount">0</span></button></header>
+<main class="page-shell">
+<section class="runway-area" aria-label="Carrousel de looks">
+<div class="intro"><p class="eyebrow">THE EDIT / 001</p><h1>Try the Look<span>.</span></h1><p class="subhead">Six looks, styled head to toe. Tap a pin to see the piece.</p></div>
+<div class="stage" id="stage"><div class="stage-glow"></div><div class="floor-shadow"></div><div class="model-track" id="modelTrack">
+<button class="model-card" data-index="0" aria-label="Voir le look 1"><img src="https://thebaggyjeans.com/cdn/shop/files/tbj-baggy-jeans-hero-mens.png?v=1784812965&width=1200" alt="Mannequin en t-shirt blanc et jean large"><span class="model-number">01</span></button>
+<button class="model-card" data-index="1" aria-label="Voir le look 2"><img src="https://newgarments.store/cdn/shop/files/Sc308775c133d425bbc043f9d468880849.webp?v=1764011842&width=1080" alt="Mannequin en sweat gris et jean large"><span class="model-number">02</span></button>
+<button class="model-card" data-index="2" aria-label="Voir le look 3"><img src="https://balenciaga.dam.kering.com/asset/593793b8-74b3-44e9-8698-98f86b5b9181/Small/857215TTW648074_X.jpg?v=3" alt="Mannequin en veste noire et jean ample"><span class="model-number">03</span></button>
+<button class="model-card" data-index="3" aria-label="Voir le look 4"><img src="https://over5izefarm.com/cdn/shop/files/29_a0dbbf8f-19dd-41a1-af32-2dc593e9ed06_1800x1800.png?v=1789211798" alt="Mannequin en sweat brun et jean bleu"><span class="model-number">04</span></button>
+<button class="model-card" data-index="4" aria-label="Voir le look 5"><img src="https://assets.superbalistcdn.co.za/860x1252/filters%3Aquality%2875%29%3Aformat%28jpg%29/4796063/original.jpg" alt="Mannequin en sweat gris et denim"><span class="model-number">05</span></button>
+<button class="model-card" data-index="5" aria-label="Voir le look 6"><img src="https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/V80399s4.jpg?im=Resize%2Cwidth%3D750" alt="Mannequin en veste noire et jean"><span class="model-number">06</span></button>
+</div><div class="model-pin pin-one" aria-hidden="true">+</div><div class="model-pin pin-two" aria-hidden="true">+</div></div>
+<div class="carousel-controls"><button class="arrow" id="prev" aria-label="Look précédent"><svg viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+<div class="progress-wrap"><div class="progress-top"><span id="lookTitle">01 / THE CITY EDIT</span><span id="progressCount">01 — 06</span></div><div class="progress-rail"><span id="progressFill"></span></div><div class="progress-dots" id="progressDots"><button class="dot active" data-index="0" aria-label="Look 1"></button><button class="dot" data-index="1" aria-label="Look 2"></button><button class="dot" data-index="2" aria-label="Look 3"></button><button class="dot" data-index="3" aria-label="Look 4"></button><button class="dot" data-index="4" aria-label="Look 5"></button><button class="dot" data-index="5" aria-label="Look 6"></button></div></div>
+<button class="play-toggle" id="pause" aria-label="Mettre en pause"><span class="pause-icon">Ⅱ</span></button><button class="arrow" id="next" aria-label="Look suivant"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div><p class="drag-hint"><span>↔</span> DRAG TO EXPLORE</p>
+</section>
+<aside class="look-panel" aria-live="polite"><div class="panel-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>In this look</h2></div><span class="look-index" id="panelIndex">01</span></div><div class="panel-rule"></div><div class="product-list" id="productList"></div>
+<div class="panel-bottom"><div class="bundle-copy"><div><strong>Complete the look</strong><span>Bundle all 3 and save 10%</span></div><strong class="bundle-price" id="bundlePrice">$492.30</strong></div><button class="add-look" id="addLook">Add full look to bag <span>→</span></button><p class="shipping-note">Complimentary shipping on orders over $150</p></div></aside>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="script.js"></script></body></html>
