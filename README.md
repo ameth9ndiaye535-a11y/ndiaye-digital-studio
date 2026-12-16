@@ -18,6 +18,11 @@ Site statique de présentation de NDIAYE BUSINESS, préparé pour GitHub Pages.
 - Le panier de devis est conservé uniquement en mémoire pendant la visite
 - Polices système, sans chargement de police externe
 
+## Qualité et CI
+- Un workflow GitHub Actions vérifie à chaque push et pull request les métadonnées HTML, les fichiers locaux et les ancres internes.
+- Le contrôle automatique est lancé avec Node.js et ne nécessite aucune dépendance externe.
+- Ce contrôle structurel ne remplace pas un audit manuel d'accessibilité, un test navigateur ou un audit de sécurité.
+
 ## Publication GitHub Pages
 1. Ouvrir **Settings → Pages** dans le dépôt.
 2. Choisir **Deploy from a branch**.
